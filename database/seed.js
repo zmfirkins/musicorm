@@ -1,6 +1,25 @@
 // Import database and model
+const { sequelize, Track } = require('./setup');
 
-// Seed data
+async function seedDatabase() {
+  try {
+    // Connect to the database
+    await sequelize.authenticate();
+    console.log('Database connected!');
+
+    // Insert sample tracks
+    await Track.bulkCreate(sampleTracks);
+    console.log('Sample tracks inserted successfully!');
+
+    // Close connection
+    await sequelize.close();
+    console.log('Database connection closed.');
+  } catch (error) {
+    console.error('Error seeding database:', error);
+  }
+}
+
+// Seed data array
 const sampleTracks = [
   {
     songTitle: "Bohemian Rhapsody",
@@ -100,4 +119,5 @@ const sampleTracks = [
   }
 ];
 
-// Seed database with sample data
+// Run seeding
+seedDatabase();
